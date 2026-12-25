@@ -3,8 +3,7 @@
 **Ein kostenloses Werkzeug, das aus Ihrem DJ-Mix ein ansehnliches Video für YouTube, Instagram und TikTok macht.**
 Mix rein, Look aussuchen, „Video bauen“ drücken. Tee kochen. Fertig.
 
-<!-- TODO: Screenshot als bilder/screenshot.png ablegen (PNG, nicht JPG, sonst greift die .gitignore). Dann erscheint das Bild hier automatisch. -->
-![Screenshot von Funghis Mix-Studio](bilder/screenshot.png)
+![Das Programmfenster von Funghis Mix-Studio: links Mix und Vorschau, rechts Look, Texte und Regler](bilder/screenshot.png)
 
 ---
 
@@ -30,6 +29,66 @@ Funghis Mix-Studio nimmt Ihren Mix (WAV oder MP3, gern ein bis zwei Stunden), mi
 - **Audio-Reaktivität.** Das Bild bewegt sich zum Takt. Weil ein statisches Bild zu einem Bassdrop ein Verbrechen gegen die Menschlichkeit ist.
 - **Über 20 Looks.** Von Vinyl über Neonregen bis Pilz-Disco. Jeder mit eigenen Reglern für Farben, Muster und Leuchten.
 - **Einfach.** Mix rein, Look aussuchen, „Video bauen“ drücken. Tee kochen. Fertig.
+
+## 🎨 Die Looks
+
+Alle Bilder stammen direkt aus dem Programm, so wie die Looks ab Werk eingestellt sind. Im Video bewegt sich das Ganze natürlich, und zwar im Takt. Nur Mycel lässt sich von keinem Beat hetzen.
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="bilder/looks/retrowelle.webp" alt="Look „Retrowelle“"><br>Retrowelle</td>
+<td align="center" width="33%"><img src="bilder/looks/pixel-arcade.webp" alt="Look „Pixel-Arcade“"><br>Pixel-Arcade</td>
+<td align="center" width="33%"><img src="bilder/looks/goa-pilz.webp" alt="Look „Goa-Pilz“"><br>Goa-Pilz</td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="bilder/looks/neonregen.webp" alt="Look „Neonregen“"><br>Neonregen</td>
+<td align="center" width="33%"><img src="bilder/looks/hochspannung.webp" alt="Look „Hochspannung“"><br>Hochspannung</td>
+<td align="center" width="33%"><img src="bilder/looks/vinyl.webp" alt="Look „Vinyl“"><br>Vinyl</td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="bilder/looks/konfetti-party.webp" alt="Look „Konfetti-Party“"><br>Konfetti-Party</td>
+<td align="center" width="33%"><img src="bilder/looks/myzel-leuchten.webp" alt="Look „Myzel-Leuchten“"><br>Myzel-Leuchten</td>
+<td align="center" width="33%"><img src="bilder/looks/kassette.webp" alt="Look „Kassette“"><br>Kassette</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Die übrigen 17 Looks ansehen</b></summary>
+<br>
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="bilder/looks/aetherwellen.webp" alt="Look „Ätherwellen“"><br>Ätherwellen</td>
+<td align="center" width="33%"><img src="bilder/looks/goldene-zwanziger.webp" alt="Look „Goldene Zwanziger“"><br>Goldene Zwanziger</td>
+<td align="center" width="33%"><img src="bilder/looks/lavalampe.webp" alt="Look „Lavalampe“"><br>Lavalampe</td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="bilder/looks/mandala.webp" alt="Look „Mandala“"><br>Mandala</td>
+<td align="center" width="33%"><img src="bilder/looks/mycel.webp" alt="Look „Mycel“"><br>Mycel</td>
+<td align="center" width="33%"><img src="bilder/looks/orbit.webp" alt="Look „Orbit“"><br>Orbit</td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="bilder/looks/oszilloskop.webp" alt="Look „Oszilloskop“"><br>Oszilloskop</td>
+<td align="center" width="33%"><img src="bilder/looks/papierkraniche.webp" alt="Look „Papierkraniche“"><br>Papierkraniche</td>
+<td align="center" width="33%"><img src="bilder/looks/pilz-disco.webp" alt="Look „Pilz-Disco“"><br>Pilz-Disco</td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="bilder/looks/pilzplanet.webp" alt="Look „Pilzplanet“"><br>Pilzplanet</td>
+<td align="center" width="33%"><img src="bilder/looks/polarnacht.webp" alt="Look „Polarnacht“"><br>Polarnacht</td>
+<td align="center" width="33%"><img src="bilder/looks/rillenglanz.webp" alt="Look „Rillenglanz“"><br>Rillenglanz</td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="bilder/looks/sakura-nacht.webp" alt="Look „Sakura-Nacht“"><br>Sakura-Nacht</td>
+<td align="center" width="33%"><img src="bilder/looks/silvesternacht.webp" alt="Look „Silvesternacht“"><br>Silvesternacht</td>
+<td align="center" width="33%"><img src="bilder/looks/sternbilder.webp" alt="Look „Sternbilder“"><br>Sternbilder</td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="bilder/looks/tiefsee.webp" alt="Look „Tiefsee“"><br>Tiefsee</td>
+<td align="center" width="33%"><img src="bilder/looks/tropennacht.webp" alt="Look „Tropennacht“"><br>Tropennacht</td>
+</tr>
+</table>
+
+</details>
 
 ## ⬇️ Download
 
