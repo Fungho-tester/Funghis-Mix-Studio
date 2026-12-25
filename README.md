@@ -1,5 +1,7 @@
 # 🎛️ Funghis Mix-Studio
 
+**Deutsch** | [English](README.en.md)
+
 **Ein kostenloses Werkzeug, das aus Ihrem DJ-Mix ein ansehnliches Video für YouTube, Instagram und TikTok macht.**
 Mix rein, Look aussuchen, „Video bauen“ drücken. Tee kochen. Fertig.
 
@@ -142,7 +144,7 @@ Test: In einer neuen Eingabeaufforderung `ffmpeg -version` eingeben. Wenn eine V
 4. Mix ins Fenster ziehen, Look aussuchen, an den Reglern drehen.
 5. „Video bauen“ klicken. Tee kochen. Das fertige Video liegt danach im Ordner `fertig`.
 
-Wer unter die Haube schauen will: [TECHNIK.md](TECHNIK.md) erklärt den Aufbau, [ANLEITUNG_Neuer_Look.md](ANLEITUNG_Neuer_Look.md) zeigt, wie man mit Claude eigene Looks baut. Both are also available in English: [TECHNICAL.md](TECHNICAL.md) and [GUIDE_New_Look.md](GUIDE_New_Look.md).
+Wer unter die Haube schauen will: [TECHNIK.md](TECHNIK.md) erklärt den Aufbau, [ANLEITUNG_Neuer_Look.md](ANLEITUNG_Neuer_Look.md) zeigt, wie man mit Claude eigene Looks baut.
 
 ## Wie ist das entstanden? (Die Origin Story)
 
