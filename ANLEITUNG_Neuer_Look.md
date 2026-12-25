@@ -33,6 +33,10 @@ look.py MUSS enthalten:
      {"key": "PALETTE", "label": "Farben", "choices": ["A", "B"], "default": "A"}
      {"key": "SEED", "label": "Muster", "min": 1, "max": 9999, "default": 7, "wuerfel": True}
      {"key": "GLOW", "label": "Leuchten", "min": 0, "max": 100, "default": 50}
+ZWEISPRACHIG (Mix-Studio gibt es auf Deutsch und Englisch), bitte zusätzlich:
+  NAME_EN   = "English name"
+  in jedem Regler "label_en": "English label", bei Auswahl-Reglern zusätzlich
+  "choices_en": [...] in derselben Reihenfolge wie "choices" (die deutschen Werte bleiben die internen)
   def setup() -> state                 # einmal pro Prozess: Caches, Sprites, Text-Ebene
   def render(f, state) -> np.ndarray   # Bild f (0..LOOP-1), uint8, Form (1080, 1920, 3), RGB
   def preview_frames() -> [(name, f), ...]   # optional: 4 aussagekräftige Vorschau-Frames

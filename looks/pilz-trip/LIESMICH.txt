@@ -1,0 +1,22 @@
+Look „Pilz-Trip“ für Funghis Mix-Studio
+=======================================
+Pilz-Karussell vor einer Regenbogen-Spirale: acht bunte Fliegenpilze kreisen um einen
+großen roten und hüpfen im Wechsel auf den Schlägen.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung
+  fliegenpilz.py  der Fliegenpilz (mit Pillow/numpy gezeichnet)
+  fonts/        Fredoka + Comfortaa (SIL Open Font License, Lizenztexte liegen bei)
+
+Umgebungsvariablen
+  TITLE, SUB             Texte oben (lange Titel werden eingepasst)
+  ARTIST                 unten links (Standard „dj funghi“, leer = nichts)
+  DATE                   unten rechts (leer = nichts)
+  BPM, BARS, OFFSET      OFFSET in Frames; verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE                Regenbogen | Hippie | Schwarzlicht | Zuckerwatte
+  SEED (= Tupfen-Muster), GLOW, SPIRALE, HUEPFEN, FUNKEN, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar. Braucht keinen Cache.
+Hinweis: sehr bunte, schnell flirrende Muster. Der Beat-Puls ist bewusst ohne harte Blitze gehalten.

@@ -39,6 +39,7 @@ def main():
     if befehl == "info":
         melde("INFO", json.dumps({
             "name": getattr(look, "NAME", os.path.basename(ordner)),
+            "name_en": getattr(look, "NAME_EN", None),
             "beat_sync": bool(getattr(look, "BEAT_SYNC", False)),
             "regler": getattr(look, "REGLER", []),
             "loop": int(look.LOOP),

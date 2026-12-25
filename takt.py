@@ -13,18 +13,20 @@ import subprocess
 
 import numpy as np
 
+from sprache import T
+
 SR, HOP, NFFT, FPS_VIDEO = 11025, 32, 1024, 30
 KEIN_FENSTER = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
 def analysiere(pfad, max_frames=3000, meldung=lambda text: None):
-    meldung("Mix wird eingelesen …")
+    meldung(T("Mix wird eingelesen …"))
     raw = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", str(pfad), "-ac", "1", "-ar", str(SR),
                           "-f", "f32le", "-"], capture_output=True, check=True, creationflags=KEIN_FENSTER).stdout
     x = np.frombuffer(raw, np.float32)
     dur = len(x) / SR
 
-    meldung("Bassdrum wird gesucht …")
+    meldung(T("Bassdrum wird gesucht …"))
     frames = (len(x) - NFFT) // HOP
     win = np.hanning(NFFT).astype(np.float32)
     freqs = np.fft.rfftfreq(NFFT, 1 / SR)
@@ -38,7 +40,7 @@ def analysiere(pfad, max_frames=3000, meldung=lambda text: None):
     fps = SR / HOP
     t = np.arange(len(ol)) / fps
 
-    meldung("Tempo wird bestimmt …")
+    meldung(T("Tempo wird bestimmt …"))
     W = int(30 * fps)
     bpms = []
     for s in range(0, len(ol) - W, W):
@@ -70,7 +72,7 @@ def analysiere(pfad, max_frames=3000, meldung=lambda text: None):
             return 0.0
         return np.abs(np.sum(s[:, 2] * np.exp(2j * np.pi * s[:, 1] / P))) / s[:, 2].sum()
 
-    meldung("Tempo wird auf 0,001 BPM genau gesucht …")
+    meldung(T("Tempo wird auf 0,001 BPM genau gesucht …"))
     grid = np.arange(round(coarse, 1) - 0.3, round(coarse, 1) + 0.3, 0.01)
     b1 = max(grid, key=coherence)
     bpm = float(max(np.arange(b1 - 0.01, b1 + 0.0105, 0.001), key=coherence))

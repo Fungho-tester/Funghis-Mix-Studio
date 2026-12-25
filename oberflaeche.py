@@ -4,7 +4,7 @@
 Alles wird zur Laufzeit mit Pillow gezeichnet; es gibt keine Bilddateien.
 Fehlt eine Schrift aus schriften/, wird auf eine Systemschrift ausgewichen.
 """
-import math
+
 import tkinter as tk
 
 import numpy as np
@@ -12,8 +12,10 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageTk
 
+from sprache import T
+
 APP_NAME = "Funghis Mix-Studio"
-VERSION = "2.1"
+VERSION = "2.2"
 
 DUNKEL = "#121019"
 KARTE = "#1b1824"
@@ -226,6 +228,46 @@ class Schieber(tk.Canvas):
         self.create_text(self.winfo_width() - 4, y, text=text, anchor="e", fill=TEXT, font=(SCHRIFT, 10))
 
 
+class Schalter(tk.Frame):
+    """Kippschalter (an/aus) mit Beschriftung – Klick auf Schalter oder Text kippt ihn."""
+
+    def __init__(self, eltern, text, variable, befehl=None, bg=KARTE):
+        super().__init__(eltern, bg=bg, cursor="hand2")
+        self.var, self.befehl = variable, befehl
+        self.c = tk.Canvas(self, width=40, height=22, bg=bg, highlightthickness=0, cursor="hand2")
+        self.c.pack(side="left")
+        self.l = tk.Label(self, text=text, bg=bg, fg=TEXT, font=(SCHRIFT, 10), cursor="hand2")
+        self.l.pack(side="left", padx=(6, 0))
+        for w in (self, self.c, self.l):
+            w.bind("<Button-1>", self._klick)
+        self._spur = variable.trace_add("write", lambda *_: self.zeichne())
+        self.bind("<Destroy>", lambda e: self._weg() if e.widget is self else None)
+        self.zeichne()
+
+    def _weg(self):
+        try:
+            self.var.trace_remove("write", self._spur)
+        except Exception:
+            pass
+
+    def _klick(self, e=None):
+        self.var.set(not self.var.get())
+        if self.befehl:
+            self.befehl()
+
+    def zeichne(self):
+        c = self.c
+        c.delete("all")
+        an = bool(self.var.get())
+        farbe = AKZENT if an else "#3a3448"
+        c.create_oval(2, 3, 18, 19, fill=farbe, outline="")
+        c.create_oval(22, 3, 38, 19, fill=farbe, outline="")
+        c.create_rectangle(10, 3, 30, 19, fill=farbe, outline="")
+        x = 30 if an else 10
+        c.create_oval(x - 6, 5, x + 6, 17, fill="white" if an else "#9a94a8", outline="")
+        self.l.config(fg=TEXT if an else GRAU)
+
+
 class Hilfe:
     """Kurzanleitung als eigenes Fenster (Knopf „?“ oder F1)."""
 
@@ -238,14 +280,20 @@ class Hilfe:
         ("An den Reglern drehen", "Farben, Muster (🎲 würfelt ein neues), Leuchten … Die vier Vorschaubilder "
                                   "rechnen sich nach jeder Änderung neu. Klick auf ein Bild zeigt es groß."),
         ("Probe-Clip", "8 Sekunden mit Ton, ab Minute 10 deines Mixes. So siehst du, ob alles im Takt sitzt."),
-        ("Video bauen", "Je nach PC 10–20 Minuten. Danach liegen im Ordner „fertig“ das Video, "
-                        "der Loop allein und ein Thumbnail für YouTube."),
+        ("Extras anschalten", "Unten: Tracknamen, Intro & Abspann, Musik-Reaktion, mehrere Looks. "
+                              "Logo, Stärke, Look-Wechsel usw. stellst du unter „⚙ Extras“ ein."),
+        ("Video bauen", "Je nach PC 10–30 Minuten. Danach liegen im Ordner „fertig“ das Video, der Loop allein, "
+                        "ein Thumbnail und eine YouTube-Beschreibung (mit Kapiteln, wenn es eine Tracklist gibt)."),
     ]
     TIPPS = [
         "720p ist deutlich schneller, wenn du nur etwas ausprobieren willst.",
         "Deine Einstellungen pro Look werden gemerkt. „↺ Standardwerte“ setzt sie zurück.",
         "„Abbrechen“ stoppt jederzeit, ohne etwas kaputt zu machen.",
         "Eigene Looks kannst du dir von Claude bauen lassen. Die Anleitung öffnet sich über „Neuer Look“.",
+        "„📱 Hochkant-Clip“ macht 15–60 s im Format 9:16 für TikTok, Reels und Shorts – von selbst an der "
+        "stärksten Stelle deines Mixes.",
+        "Liegt neben dem Mix eine gleichnamige .txt oder .cue mit der Tracklist, wird sie automatisch geladen.",
+        "„💾 Speichern“ bei Voreinstellung merkt sich Look, Regler und Extras unter einem Namen.",
     ]
 
     def __init__(self, root):
@@ -258,7 +306,7 @@ class Hilfe:
             return
         top = tk.Toplevel(self.root, bg=DUNKEL)
         self.fenster = top
-        top.title(f"{APP_NAME} – So funktioniert's")
+        top.title(f"{APP_NAME} – " + T("So funktioniert's"))
         top.resizable(False, False)
         top.transient(self.root)
         try:
@@ -269,10 +317,11 @@ class Hilfe:
         kopf.pack(fill="x", padx=24, pady=(18, 6))
         self._pilz = ImageTk.PhotoImage(maskottchen(64))
         tk.Label(kopf, image=self._pilz, bg=DUNKEL).pack(side="left")
-        tk.Label(kopf, text="So funktioniert's", bg=DUNKEL, fg=TEXT, font=(SCHRIFT, 20, "bold")).pack(side="left", padx=12)
+        tk.Label(kopf, text=T("So funktioniert's"), bg=DUNKEL, fg=TEXT, font=(SCHRIFT, 20, "bold")).pack(side="left", padx=12)
         tk.Frame(top, bg=AKZENT, height=2).pack(fill="x", padx=24, pady=(0, 10))
 
         for i, (titel, text) in enumerate(self.SCHRITTE, 1):
+            titel, text = T(titel), T(text)
             z = tk.Frame(top, bg=DUNKEL)
             z.pack(fill="x", padx=24, pady=5)
             c = tk.Canvas(z, width=34, height=34, bg=DUNKEL, highlightthickness=0)
@@ -285,17 +334,17 @@ class Hilfe:
             tk.Label(t, text=text, bg=DUNKEL, fg=GRAU, font=(SCHRIFT, 10), anchor="w", justify="left",
                      wraplength=520).pack(fill="x")
 
-        aussen, innen = karte(top, "Tipps", "💡")
+        aussen, innen = karte(top, T("Tipps"), "💡")
         aussen.pack(fill="x", padx=24, pady=(12, 8))
         for tipp in self.TIPPS:
-            tk.Label(innen, text="•  " + tipp, bg=KARTE, fg=GRAU, font=(SCHRIFT, 10), anchor="w", justify="left",
+            tk.Label(innen, text="•  " + T(tipp), bg=KARTE, fg=GRAU, font=(SCHRIFT, 10), anchor="w", justify="left",
                      wraplength=540).pack(fill="x", pady=1)
 
         unten = tk.Frame(top, bg=DUNKEL)
         unten.pack(fill="x", padx=24, pady=(6, 18))
-        tk.Label(unten, text=f"{APP_NAME} {VERSION}  ·  F1 öffnet diese Hilfe", bg=DUNKEL, fg=GRAU,
+        tk.Label(unten, text=f"{APP_NAME} {VERSION}  ·  " + T("F1 öffnet diese Hilfe"), bg=DUNKEL, fg=GRAU,
                  font=(SCHRIFT, 9)).pack(side="left")
-        ok = tk.Button(unten, text="Alles klar!", command=top.destroy, font=(SCHRIFT, 11, "bold"), bg=AKZENT,
+        ok = tk.Button(unten, text=T("Alles klar!"), command=top.destroy, font=(SCHRIFT, 11, "bold"), bg=AKZENT,
                        fg="white", activebackground=AKZENT_HELL, activeforeground="white", relief="flat",
                        bd=0, highlightthickness=0, cursor="hand2", padx=18, pady=4)
         ok.pack(side="right")
