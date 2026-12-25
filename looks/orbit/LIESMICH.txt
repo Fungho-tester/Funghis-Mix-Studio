@@ -1,0 +1,22 @@
+Look „Orbit“ für Mix-Studio
+=========================
+Ein Ringplanet im Sternennebel: Wolkenbänder rotieren, drei Monde umkreisen ihn (ganze Umläufe)
+und tauchen hinter ihm ab, Ringschatten auf der Kugel. Im Takt: Atmosphärenglühen, Glitzer
+auf den Ringen, auf der Eins eine Welle durch die Ringebene, alle zwei Takte ein Komet.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung, Cache
+  planet.py     Gasriese (Textur + Kugelprojektion), Ringe vorne/hinten, Monde
+  fonts/        Julius Sans One + Raleway (SIL Open Font License, Lizenztexte liegen bei)
+  cache/        pro Seed (cache/seed_<SEED>/), wird automatisch gefüllt, darf gelöscht werden
+
+Umgebungsvariablen
+  TITLE, SUB, DATE      Texte (DATE darf leer sein, lange Titel werden eingepasst)
+  BPM, BARS, OFFSET     OFFSET in Frames; render(f) legt Taktschlag 1 auf Frame 0,
+                        verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE               Saturn-Gold | Kosmos-Violett | Eisriese | Mars-Glut
+  SEED, GLOW, NEBEL, MONDE (0-3), KOMETEN, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar.

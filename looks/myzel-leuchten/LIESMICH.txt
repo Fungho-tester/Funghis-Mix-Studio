@@ -1,0 +1,22 @@
+Look „Myzel-Leuchten“ für Mix-Studio
+==================================
+Ein Ring biolumineszenter Pilze im Nebelwald. Der große Pilz glüht auf jedem Schlag, die kleinen
+im Wechsel; Lichtimpulse laufen durchs Myzel im Waldboden, Sporenwolken steigen auf,
+Glühwürmchen ziehen ihre Bahnen, Nebel und Mondlicht-Strahlen wandern.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung, Cache
+  pilze.py      gezeichnete Pilze, Waldkulisse, Myzel-Netz, Gras
+  fonts/        Marcellus + Josefin Sans (SIL Open Font License, Lizenztexte liegen bei)
+  cache/        pro Seed (cache/seed_<SEED>/), wird automatisch gefüllt, darf gelöscht werden
+
+Umgebungsvariablen
+  TITLE, SUB, DATE      Texte (DATE darf leer sein, lange Titel werden eingepasst)
+  BPM, BARS, OFFSET     OFFSET in Frames; render(f) legt Taktschlag 1 auf Frame 0,
+                        verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE               Biolumineszenz | Glühwürmchen | Mondpilz | Zauberwald
+  SEED, GLOW, NEBEL, SPOREN, MYZEL, GLUEH, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar.

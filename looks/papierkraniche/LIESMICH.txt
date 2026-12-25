@@ -1,0 +1,21 @@
+Look „Papierkraniche“ für Funghis Mix-Studio
+============================================
+Eine Landschaft aus Papier: sechs ausgeschnittene Hügel-Lagen mit Schlagschatten
+wippen sanft im Takt, darüber eine Papiersonne aus drei Ringen und treibende Wolken.
+Gefaltete Origami-Kraniche ziehen mit Flügelschlag auf dem Beat durchs Bild.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung
+  fonts/        Abril Fatface + Cormorant Garamond + Josefin Sans (SIL Open Font License, Lizenztexte liegen bei)
+
+Umgebungsvariablen
+  TITLE, SUB             Texte oben (lange Titel werden eingepasst)
+  ARTIST                 unten links (Standard „dj funghi“, leer = nichts)
+  DATE                   unten rechts (leer = nichts)
+  BPM, BARS, OFFSET      OFFSET in Frames; verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE                Abendrot | Ozean | Kirschblüte | Herbst
+  SEED (= Landschaft), GLOW, KRANICHE (0–8), WIPPEN, SCHATTEN, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar. Braucht keinen Cache.

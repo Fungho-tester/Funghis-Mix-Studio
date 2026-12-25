@@ -1,0 +1,7 @@
+# Funghis Mix-Studio – Python-Pakete (getestet mit Python 3.12.10 unter Windows 10)
+# Außerdem nötig: ffmpeg + ffprobe im PATH (getestet: 9.0.2 gyan.dev full build)
+numpy>=2.0          # getestet 2.5.4
+opencv-python>=4.8  # getestet 5.1.0.95
+opensimplex>=0.4.5  # getestet 0.4.5.1
+pillow>=10.0        # getestet 13.0.0
+tkinterdnd2>=0.4    # getestet 0.6.4 (Drag & Drop ins Tk-Fenster)

@@ -1,0 +1,22 @@
+Look „Neonregen“ für Mix-Studio
+=============================
+Regennacht hinter der Scheibe: Neon-Kopfhörer über unscharfer Stadt. Lautsprecherringe pulsieren
+im Takt von innen nach außen, alle vier Takte stottert der Schriftzug wie echtes Neon.
+Regen, herabrinnende Tropfen, vorbeiziehende Lichter, Spiegelung auf nasser Straße.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung, Cache
+  neon.py       Neonröhren (Kopfhörer + Schriftzug), Stadt-Bokeh, Scheibentropfen
+  fonts/        Bebas Neue + Montserrat, Neon-Schrift: Sacramento (SIL Open Font License, Lizenztexte liegen bei)
+  cache/        pro Seed (cache/seed_<SEED>/), wird automatisch gefüllt, darf gelöscht werden
+
+Umgebungsvariablen
+  TITLE, SUB, DATE      Texte (DATE darf leer sein, lange Titel werden eingepasst)
+  BPM, BARS, OFFSET     OFFSET in Frames; render(f) legt Taktschlag 1 auf Frame 0,
+                        verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE               Pink-Cyan | Rot-Blau | Grün-Violett | Bernstein-Blau
+  SEED, SCHILD (on air | live mix | dj funghi | turn it up), GLOW, REGEN, TROPFEN, FLACKERN, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar.

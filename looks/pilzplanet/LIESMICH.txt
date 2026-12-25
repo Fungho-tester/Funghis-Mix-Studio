@@ -1,0 +1,23 @@
+Look „Pilzplanet“ für Funghis Mix-Studio
+========================================
+Ein winziger Planet, oben thront ein großer Fliegenpilz und hüpft im Takt. Der Planet dreht
+sich und trägt kleine Pilze, Tannen und Laternen vorbei. Nebel, Sterne, Mond, Ringplanet,
+Sternschnuppen auf festen Schlägen.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung, Cache
+  fliegenpilz.py  der Fliegenpilz (mit Pillow/numpy gezeichnet)
+  fonts/        Fredoka + Nunito (SIL Open Font License, Lizenztexte liegen bei)
+
+Umgebungsvariablen
+  TITLE, SUB             Texte oben (lange Titel werden eingepasst)
+  ARTIST                 unten links (Standard „dj funghi“, leer = nichts)
+  DATE                   unten rechts (leer = nichts)
+  BPM, BARS, OFFSET      OFFSET in Frames; render(f) legt Taktschlag 1 auf Frame 0,
+                         verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE                Nacht | Lila | Morgenrot | Mint
+  SEED (= Planet & Sterne), GLOW, STERNE, NEBEL, SCHNUPPEN, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar. Braucht keinen Cache.

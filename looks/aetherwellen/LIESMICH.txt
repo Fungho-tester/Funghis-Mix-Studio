@@ -1,0 +1,26 @@
+Look „Ätherwellen“ für Mix-Studio
+=================================
+Ein Kathedralen-Röhrenradio spielt im Takt: Lautsprecher glüht auf jedem
+Schlag, Schallringe laufen hinaus, goldene Noten fliegen aus dem Stoff.
+Dahinter treiben alte Radios durch den Äther, Notenlinien wehen wie
+Seidenbänder, ein ruhiges Farbenspiel fließt im Hintergrund.
+
+Dateien
+  look.py      Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py      Compositing, Farbschleier, Glow, Körnung, Text
+  sprites.py   gezeichnete Radios und Noten (Pillow, prozedural)
+  fonts/       Cinzel + Cormorant Garamond (SIL Open Font License, Lizenztexte liegen bei)
+  cache/       Sprite-Cache pro Palette und Seed (wird automatisch gefüllt, darf gelöscht werden)
+
+Umgebungsvariablen
+  TITLE, SUB, DATE           Texte (DATE darf leer sein, lange Titel werden automatisch eingepasst)
+  BPM, BARS, OFFSET          OFFSET in Frames; render(f) legt Taktschlag 1 auf Frame 0,
+                             verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE                    Bernstein | Mitternacht | Bordeaux | Smaragd
+  SEED, GLOW, SCHLEIER, NOTEN, RADIOS, PULS
+
+Hinweise
+  - Hilfsmodule werden unter eindeutigem Namen geladen (look_aetherwellen_anim …),
+    damit sie nicht mit anim.py anderer Looks kollidieren.
+  - Alle Bewegungen laufen in ganzen Zyklen bzw. ganzen Schlägen pro Loop:
+    render(LOOP) == render(0), jedes Bild ist unabhängig berechenbar.

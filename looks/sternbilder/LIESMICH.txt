@@ -1,0 +1,22 @@
+Look „Sternbilder“ für Funghis Mix-Studio
+=========================================
+Ein klarer Nachthimmel mit Milchstraße und Tausenden Sternen, dahinter dreht sich
+ein feines goldenes Astrolabium. An drei Stellen zeichnen sich Sternbilder Linie für
+Linie in den Himmel (Großer Wagen, Orion, Kassiopeia, Schwan, Leier – und zwei eigene:
+der Pilz und der Kopfhörer). Die Sterne funkeln im Takt, ab und zu fällt eine Sternschnuppe.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung
+  fonts/        Cinzel + Cormorant Garamond (SIL Open Font License, Lizenztexte liegen bei)
+
+Umgebungsvariablen
+  TITLE, SUB             Texte oben (lange Titel werden eingepasst)
+  ARTIST                 unten links (Standard „dj funghi“, leer = nichts)
+  DATE                   unten rechts (leer = nichts)
+  BPM, BARS, OFFSET      OFFSET in Frames; verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE                Mitternacht | Nordlicht | Bernstein | Silber
+  SEED (= Sternenhimmel), GLOW, MILCHSTRASSE, ASTROLABIUM, NAMEN (0 = keine Namen), PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar. Braucht keinen Cache.

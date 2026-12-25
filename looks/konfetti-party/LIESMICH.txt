@@ -1,0 +1,21 @@
+Look „Konfetti-Party“ für Funghis Mix-Studio
+============================================
+Party-Stimmung: Zu jedem Takt schießen aus beiden unteren Ecken Konfetti-Kanonen,
+die Schnipsel flattern mit Luftwiderstand und Schwerkraft wieder herunter. Dazu steigen
+glänzende Luftballons auf, Lichtkreise schimmern im Hintergrund, und es rieselt ständig.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung
+  fonts/        Lilita One + Nunito (SIL Open Font License, Lizenztexte liegen bei)
+
+Umgebungsvariablen
+  TITLE, SUB             Texte oben (lange Titel werden eingepasst)
+  ARTIST                 unten links (Standard „dj funghi“, leer = nichts)
+  DATE                   unten rechts (leer = nichts)
+  BPM, BARS, OFFSET      OFFSET in Frames; verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE                Geburtstag | Gold & Silber | Regenbogen | Pastell
+  SEED (= Konfetti-Wurf), GLOW, KONFETTI, BALLONS (0–10), LICHTER, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar. Braucht keinen Cache.

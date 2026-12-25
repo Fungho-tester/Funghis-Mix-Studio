@@ -1,0 +1,21 @@
+Look „Kassette“ für Funghis Mix-Studio
+======================================
+Mixtape: Die Spulen drehen sich im Takt, das Etikett trägt den DJ-Namen (ARTIST) und die BPM
+in Handschrift. LED-Pegel im Sechzehntel-Raster, leuchtender Bandsalat im Hintergrund.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung, Cache
+  fonts/        Bungee + Caveat + Montserrat (SIL Open Font License, Lizenztexte liegen bei)
+
+Umgebungsvariablen
+  TITLE, SUB             Texte oben (lange Titel werden eingepasst)
+  ARTIST                 unten links (Standard „dj funghi“, leer = nichts)
+  DATE                   unten rechts (leer = nichts)
+  BPM, BARS, OFFSET      OFFSET in Frames; render(f) legt Taktschlag 1 auf Frame 0,
+                         verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE                Retro-Pink | Chrom | Gold | Mint
+  SEED (= Pegel-Muster), GLOW, PEGEL, BAENDER, HUEPFEN, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar. Braucht keinen Cache.

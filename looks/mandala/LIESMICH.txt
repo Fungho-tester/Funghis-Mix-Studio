@@ -1,0 +1,22 @@
+Look „Mandala“ für Mix-Studio
+===========================
+Fünf Schichten drehen gegeneinander (ganze Symmetrie-Schritte pro Loop). Im Takt blühen Lotusbögen
+und Tropfenkranz auf, der Kern glüht, vier Lauflichter jagen im Sechzehntel über den
+Perlenkranz, auf der Eins läuft eine Lichtwelle nach außen.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung, Cache
+  geometrie.py  fünf Schichten goldener Geometrie, Blume des Lebens
+  fonts/        Cinzel Decorative + Raleway (SIL Open Font License, Lizenztexte liegen bei)
+  cache/        pro Seed (cache/seed_<SEED>/), wird automatisch gefüllt, darf gelöscht werden
+
+Umgebungsvariablen
+  TITLE, SUB, DATE      Texte (DATE darf leer sein, lange Titel werden eingepasst)
+  BPM, BARS, OFFSET     OFFSET in Frames; render(f) legt Taktschlag 1 auf Frame 0,
+                        verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE               Gold-Indigo | Lotus | Türkis-Kupfer | Smaragd-Silber
+  SEED, GLOW, DREHUNG (0-4), LAUFLICHT, HINTERGRUND, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar.

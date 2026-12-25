@@ -1,0 +1,22 @@
+Look „Sakura-Nacht“ für Mix-Studio
+================================
+Japanischer Garten bei Vollmond: Laterne am Kirschzweig glüht im Takt und pendelt, Blütenblätter
+trudeln (drehen und wenden sich), Wolken ziehen am Mond vorbei, auf jedem Schlag ein
+Wellenring auf dem Teich. Torii im Wasser, Spiegelung mit Wellengang.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung, Cache
+  sakura.py     Kirschzweig mit Blüten, Papierlaterne, Blütenblatt, Hügel, Torii
+  fonts/        Cormorant Garamond + Josefin Sans (SIL Open Font License, Lizenztexte liegen bei)
+  cache/        pro Seed (cache/seed_<SEED>/), wird automatisch gefüllt, darf gelöscht werden
+
+Umgebungsvariablen
+  TITLE, SUB, DATE      Texte (DATE darf leer sein, lange Titel werden eingepasst)
+  BPM, BARS, OFFSET     OFFSET in Frames; render(f) legt Taktschlag 1 auf Frame 0,
+                        verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE               Mondnacht | Morgenrot | Pflaumenblüte | Silberblüte
+  SEED (= Zweigform), GLOW, BLUETEN, WOLKEN, RINGE, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar.

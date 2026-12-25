@@ -1,0 +1,127 @@
+# Baut "Funghis Mix Studio" als Windows-Programm (.exe) und hängt es als ZIP an ein GitHub-Release.
+#
+# So wird ein Release erzeugt:
+#   1. Tag setzen und pushen:   git tag v1.0.0 && git push origin v1.0.0
+#      (oder auf GitHub: Releases -> "Draft a new release" -> neuer Tag v1.0.0 -> Publish)
+#   2. Der Workflow baut unter Windows die .exe, packt sie als ZIP und hängt sie an das Release.
+#
+# Fester Download-Link (zeigt immer auf das neueste Release):
+#   https://github.com/Fungho-tester/Funghis-Mix-Studio/releases/latest/download/Funghis-Mix-Studio-windows.zip
+#
+# Probelauf ohne Release: Actions -> "Windows-Release bauen" -> "Run workflow".
+# Das ZIP liegt dann als Artefakt am Workflow-Lauf (Download unten auf der Lauf-Seite).
+
+name: Windows-Release bauen
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  APP_NAME: Funghis-Mix-Studio
+  ENTRY_SCRIPT: app_start.py
+  PYTHON_VERSION: "3.12"
+  FFMPEG_URL: https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Abhängigkeiten installieren
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install "pyinstaller>=6.0"
+
+      - name: Mit PyInstaller bauen
+        shell: pwsh
+        run: |
+          # --contents-directory . legt alles direkt neben die .exe. So findet das Programm
+          # looks\, schriften\, bilder\ wie gewohnt, und "fertig\" landet sichtbar im Programmordner.
+          pyinstaller --noconfirm --clean --windowed --onedir `
+            --name $env:APP_NAME `
+            --contents-directory . `
+            --icon NONE `
+            --collect-all tkinterdnd2 `
+            --hidden-import runner `
+            --hidden-import opensimplex `
+            --hidden-import cv2 `
+            --hidden-import concurrent.futures `
+            --hidden-import zlib `
+            --add-data "looks;looks" `
+            --add-data "schriften;schriften" `
+            --add-data "bilder;bilder" `
+            --add-data "ANLEITUNG_Neuer_Look.md;." `
+            $env:ENTRY_SCRIPT
+
+      - name: ffmpeg dazulegen
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri $env:FFMPEG_URL -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg_tmp
+          $bin = Get-ChildItem ffmpeg_tmp -Recurse -Filter ffmpeg.exe | Select-Object -First 1
+          $ziel = "dist\$env:APP_NAME\ffmpeg"
+          New-Item -ItemType Directory -Force $ziel | Out-Null
+          Copy-Item "$($bin.DirectoryName)\ffmpeg.exe", "$($bin.DirectoryName)\ffprobe.exe" $ziel
+          $lic = Get-ChildItem ffmpeg_tmp -Recurse -Filter LICENSE* | Select-Object -First 1
+          if ($lic) { Copy-Item $lic.FullName "$ziel\LICENSE-ffmpeg.txt" }
+          Set-Content "$ziel\LIESMICH.txt" "ffmpeg und ffprobe stammen aus dem Build von gyan.dev ($env:FFMPEG_URL) und stehen unter GPL. Quellcode: https://ffmpeg.org"
+
+      - name: Kurztest der .exe (Runner-Modus)
+        shell: pwsh
+        run: |
+          $exe = "dist\$env:APP_NAME\$env:APP_NAME.exe"
+          $look = Get-ChildItem "dist\$env:APP_NAME\looks" -Directory | Select-Object -First 1
+          $out = & $exe --runner info $look.FullName | Out-String
+          Write-Host $out
+          if ($out -notmatch "@@INFO") { Write-Error "Die .exe konnte keinen Look laden."; exit 1 }
+
+      - name: ZIP packen
+        id: zip
+        shell: pwsh
+        run: |
+          Copy-Item README.md, LICENSE "dist\$env:APP_NAME\"
+          # Fester Dateiname -> fester Download-Link, der immer auf die neueste Version zeigt:
+          # https://github.com/Fungho-tester/Funghis-Mix-Studio/releases/latest/download/Funghis-Mix-Studio-windows.zip
+          $zip = "$env:APP_NAME-windows.zip"
+          Compress-Archive -Path "dist\$env:APP_NAME" -DestinationPath $zip -Force
+          "zip=$zip" >> $env:GITHUB_OUTPUT
+
+      - name: ZIP als Artefakt speichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.zip.outputs.zip }}
+          path: ${{ steps.zip.outputs.zip }}
+
+      - name: An Release anhängen
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.zip.outputs.zip }}
+          name: Funghis Mix Studio ${{ github.ref_name }}
+          body: |
+            **Funghis Mix Studio ${{ github.ref_name }} für Windows 10/11**
+
+            1. ZIP herunterladen und entpacken.
+            2. `Funghis-Mix-Studio.exe` im entpackten Ordner starten. Python und ffmpeg müssen nicht installiert sein, alles ist dabei.
+            3. Fertige Videos landen im Unterordner `fertig`.
+            4. Mix reinziehen, Look wählen, Video bauen. Tee kochen.
+
+            Hinweis: Windows SmartScreen meldet sich eventuell ("Unbekannter Herausgeber"), weil die Datei nicht kostenpflichtig signiert ist. Dann auf "Weitere Informationen" und "Trotzdem ausführen" klicken.
+
+            Kein Tech-Support, aber Pull Requests sind willkommen. funghobooks.com

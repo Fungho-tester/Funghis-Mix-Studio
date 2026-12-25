@@ -1,0 +1,22 @@
+Look „Pilz-Disco“ für Funghis Mix-Studio
+========================================
+Ein Fliegenpilz auf dem Bühnenpodest: wippt im Takt, Tupfen blitzen, vier Scheinwerfer
+schwenken einmal pro Takt, zwei Spiegelkugeln werfen Lichtpunkte, Lauflicht am Podest.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung, Cache
+  fliegenpilz.py  der Fliegenpilz (mit Pillow/numpy gezeichnet)
+  fonts/        Monoton + Nunito (SIL Open Font License, Lizenztexte liegen bei)
+
+Umgebungsvariablen
+  TITLE, SUB             Texte oben (lange Titel werden eingepasst)
+  ARTIST                 unten links (Standard „dj funghi“, leer = nichts)
+  DATE                   unten rechts (leer = nichts)
+  BPM, BARS, OFFSET      OFFSET in Frames; render(f) legt Taktschlag 1 auf Frame 0,
+                         verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE                Disco | Gold | Eis | Wald
+  SEED (= Tupfen & Glitzer), GLOW, STRAHLEN, KUGEL, HUEPFEN, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar. Braucht keinen Cache.

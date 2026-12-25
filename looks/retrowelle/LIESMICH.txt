@@ -1,0 +1,22 @@
+Look „Retrowelle“ für Mix-Studio
+==============================
+Synthwave: Retro-Sonne mit wandernden Streifen hinter Neon-Bergen, Palmen, Sterne, Sternschnuppen.
+Das Neon-Gitter rückt auf jedem Schlag genau eine Zeile vor (mit Schwung am Schlaganfang).
+Chrom-Titel und feine Scanlines.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung, Cache
+  szene.py      Retro-Sonne, Neon-Berge, Palmen
+  fonts/        Audiowide + Montserrat (SIL Open Font License, Lizenztexte liegen bei)
+  cache/        pro Seed (cache/seed_<SEED>/), wird automatisch gefüllt, darf gelöscht werden
+
+Umgebungsvariablen
+  TITLE, SUB, DATE      Texte (DATE darf leer sein, lange Titel werden eingepasst)
+  BPM, BARS, OFFSET     OFFSET in Frames; render(f) legt Taktschlag 1 auf Frame 0,
+                        verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE               Miami | Outrun | Cyber-Grün | Eis-Neon
+  SEED, GLOW, GITTER (Schwung des Gitters), PALMEN, SCANLINES, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar.

@@ -1,0 +1,22 @@
+Look „Tiefsee“ für Mix-Studio
+===========================
+Eine Qualle schwimmt im Takt: pro Schlag ein Schwimmstoß (Glocke zieht sich zusammen, sie steigt
+und sinkt zurück). Tentakel und Mundarme wehen hinterher, Lichtstrahlen und Kaustiken von oben,
+kleine Quallen in der Tiefe, Plankton, Luftblasen.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung, Cache
+  qualle.py     durchscheinende Quallenglocke mit Leuchtpunkten
+  fonts/        Raleway (SIL Open Font License, Lizenztexte liegen bei)
+  cache/        pro Seed (cache/seed_<SEED>/), wird automatisch gefüllt, darf gelöscht werden
+
+Umgebungsvariablen
+  TITLE, SUB, DATE      Texte (DATE darf leer sein, lange Titel werden eingepasst)
+  BPM, BARS, OFFSET     OFFSET in Frames; render(f) legt Taktschlag 1 auf Frame 0,
+                        verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE               Mitternachtsblau | Biolumineszenz | Koralle | Abyss
+  SEED, GLOW, STRAHLEN, PLANKTON, BLASEN, QUALLEN, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar.

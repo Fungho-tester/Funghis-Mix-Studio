@@ -1,0 +1,22 @@
+Look „Goa-Pilz“ für Funghis Mix-Studio
+======================================
+Schwarzlicht: UV-Fliegenpilz vor einem Kaleidoskop, das endlos nach innen zoomt, Fadenbild
+aus Leuchtfäden, Lichtwelle auf jedem Schlag, leuchtende Sporen.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung, Cache
+  fliegenpilz.py  der Fliegenpilz (mit Pillow/numpy gezeichnet)
+  fonts/        Comfortaa (SIL Open Font License, Lizenztexte liegen bei)
+
+Umgebungsvariablen
+  TITLE, SUB             Texte oben (lange Titel werden eingepasst)
+  ARTIST                 unten links (Standard „dj funghi“, leer = nichts)
+  DATE                   unten rechts (leer = nichts)
+  BPM, BARS, OFFSET      OFFSET in Frames; render(f) legt Taktschlag 1 auf Frame 0,
+                         verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE                Schwarzlicht | Psy-Grün | Sonnenaufgang | Ozean
+  SEED (= Tupfen & Sporen), GLOW, KALEIDO, FAEDEN, WELLEN, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar. Braucht keinen Cache.

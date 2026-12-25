@@ -1,0 +1,22 @@
+Look „Lavalampe“ für Mix-Studio
+=============================
+Groovy 70er: Wachsblasen steigen, verschmelzen und trennen sich (Metaballs, ganze Zyklen pro Loop).
+Im Takt pumpt die Glühbirne, die Blasen schwellen an, der Raum pulsiert. Zwei Nebenlampen in
+der Unschärfe, 70er-Ringwellen in drei Farben. (Braucht keinen Cache.)
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung, Cache
+  lava.py       Lampe (Sockel, Glas, Kappe) und Wachs als Metaballs
+  fonts/        Righteous + Josefin Sans (SIL Open Font License, Lizenztexte liegen bei)
+  cache/        pro Seed (cache/seed_<SEED>/), wird automatisch gefüllt, darf gelöscht werden
+
+Umgebungsvariablen
+  TITLE, SUB, DATE      Texte (DATE darf leer sein, lange Titel werden eingepasst)
+  BPM, BARS, OFFSET     OFFSET in Frames; render(f) legt Taktschlag 1 auf Frame 0,
+                        verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE               Klassik | Lila-Pink | Grün-Blau | Gold
+  SEED (= Blasenmuster), GLOW, RINGE, NEBENLAMPEN, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar.

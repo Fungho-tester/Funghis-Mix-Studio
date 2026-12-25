@@ -1,0 +1,21 @@
+Look „Oszilloskop“ für Funghis Mix-Studio
+=========================================
+Ein grün leuchtendes Röhren-Oszilloskop im X-Y-Betrieb: Lissajous-Figuren mit
+Phosphor-Nachleuchten, die jeden Takt in ein neues Frequenzverhältnis überblenden.
+Unten läuft die Kick als Wellenform durch, rundherum Raster und Mess-Anzeigen.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung
+  fonts/        Michroma + Share Tech Mono (SIL Open Font License, Lizenztexte liegen bei)
+
+Umgebungsvariablen
+  TITLE, SUB             Texte oben (lange Titel werden eingepasst)
+  ARTIST                 unten links (Standard „dj funghi“, leer = nichts)
+  DATE                   unten rechts (leer = nichts)
+  BPM, BARS, OFFSET      OFFSET in Frames; verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE                Phosphor | Bernstein | Eisblau | Synthwave
+  SEED (= Figuren-Reihenfolge), GLOW, NACHLEUCHTEN, WELLE, RASTER, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar. Braucht keinen Cache.

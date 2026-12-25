@@ -1,0 +1,21 @@
+Look „Tropennacht“ für Funghis Mix-Studio
+=========================================
+Mond (oder Abendsonne) über dem Meer, Lichtstraße auf dem Wasser, Wolkenschleier,
+Palmwedel und Monstera-Blätter wiegen sich im Takt, Glühwürmchen.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung, Cache
+  fonts/        DM Serif Display + Montserrat (SIL Open Font License, Lizenztexte liegen bei)
+
+Umgebungsvariablen
+  TITLE, SUB             Texte oben (lange Titel werden eingepasst)
+  ARTIST                 unten links (Standard „dj funghi“, leer = nichts)
+  DATE                   unten rechts (leer = nichts)
+  BPM, BARS, OFFSET      OFFSET in Frames; render(f) legt Taktschlag 1 auf Frame 0,
+                         verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE                Mondnacht | Sonnenuntergang | Lagune | Violett
+  SEED (= Blätter & Wolken), GLOW, BLAETTER, GLITZER, WOLKEN, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar. Braucht keinen Cache.

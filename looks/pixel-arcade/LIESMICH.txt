@@ -1,0 +1,22 @@
+Look „Pixel-Arcade“ für Funghis Mix-Studio
+==========================================
+Ein 8-Bit-Jump-'n'-Run als Endlos-Level: Pixel-Sonne, Wolken, Berge und eine
+Stadt mit flackernden Fenstern scrollen in Parallax-Ebenen vorbei, vorne hüpft ein
+kleiner Pixel-Fliegenpilz auf jedem Schlag. Dazu Röhrenbild-Zeilen und fliegende Noten.
+Die Palette „Gameboy“ rechnet alles auf vier Grüntöne herunter.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung
+  fonts/        Press Start 2P + Share Tech Mono (SIL Open Font License, Lizenztexte liegen bei)
+
+Umgebungsvariablen
+  TITLE, SUB             Texte oben (lange Titel werden eingepasst)
+  ARTIST                 unten links (Standard „dj funghi“, leer = nichts)
+  DATE                   unten rechts (leer = nichts)
+  BPM, BARS, OFFSET      OFFSET in Frames; verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE                Sonnenuntergang | Nacht | Gameboy | Neon
+  SEED (= Landschaft), GLOW, HUEPFEN, TEMPO (1–3), ROEHRE, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar. Braucht keinen Cache.
