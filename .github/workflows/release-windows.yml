@@ -96,7 +96,7 @@ jobs:
         id: zip
         shell: pwsh
         run: |
-          Copy-Item README.md, LICENSE "dist\$env:APP_NAME\"
+          Copy-Item README.md, README.en.md, LICENSE "dist\$env:APP_NAME\"
           # Fester Dateiname -> fester Download-Link, der immer auf die neueste Version zeigt:
           # https://github.com/Fungho-tester/Funghis-Mix-Studio/releases/latest/download/Funghis-Mix-Studio-windows.zip
           $zip = "$env:APP_NAME-windows.zip"
