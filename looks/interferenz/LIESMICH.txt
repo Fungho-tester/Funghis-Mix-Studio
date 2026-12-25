@@ -1,0 +1,21 @@
+Look „Interferenz“ für Funghis Mix-Studio
+=========================================
+Op-Art in Farbe: drei tanzende Wellenzentren senden Leuchtringe aus, wo sie sich kreuzen
+entstehen Moiré-Muster und Mischfarben. Ein Viertelring pro Schlag nach außen.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung
+  fonts/        Bungee Shade + Montserrat (SIL Open Font License, Lizenztexte liegen bei)
+
+Umgebungsvariablen
+  TITLE, SUB             Texte oben (lange Titel werden eingepasst)
+  ARTIST                 unten links (Standard „dj funghi“, leer = nichts)
+  DATE                   unten rechts (leer = nichts)
+  BPM, BARS, OFFSET      OFFSET in Frames; verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE                RGB | Neon | Pop-Art | Sonnenuntergang
+  SEED (= Tanzbahnen), GLOW, DICHTE, SCHAERFE, TANZ, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar. Braucht keinen Cache.
+Hinweis: sehr bunte, schnell flirrende Muster. Der Beat-Puls ist bewusst ohne harte Blitze gehalten.

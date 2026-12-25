@@ -7,6 +7,8 @@ import sys
 import threading
 from pathlib import Path
 
+from sprache import T
+
 ORDNER = Path(__file__).resolve().parent
 LOOKS = ORDNER / "looks"
 ARBEIT = ORDNER / "_arbeit"
@@ -58,7 +60,7 @@ def _laufen_lassen(args, werte, bei_meldung=None, abbruch=None):
                 bei_meldung(art, daten)
     proz.wait()
     if proz.returncode != 0:
-        raise RuntimeError("Der Look ist mit einem Fehler abgebrochen:\n\n" + "".join(fehler)[-1500:])
+        raise RuntimeError(T("Der Look ist mit einem Fehler abgebrochen:") + "\n\n" + "".join(fehler)[-1500:])
     return meldungen
 
 
@@ -66,7 +68,7 @@ def look_info(look_ordner, werte):
     for art, daten in _laufen_lassen(["info", look_ordner], werte):
         if art == "INFO":
             return json.loads(daten)
-    raise RuntimeError("Der Look hat keine Infos geliefert.")
+    raise RuntimeError(T("Der Look hat keine Infos geliefert."))
 
 
 def vorschau(look_ordner, werte, ziel, bei_bild=None, abbruch=None):
@@ -98,13 +100,13 @@ def _ffmpeg(args, was, abbruch=None, dauer=None, fortschritt=None):
                 pass
     proz.wait()
     if proz.returncode != 0:
-        raise RuntimeError(f"FFmpeg ist beim {was} gescheitert:\n" + "".join(fehler)[-800:])
+        raise RuntimeError(T("FFmpeg ist beim Schritt „{was}“ gescheitert:", was=T(was)) + "\n" + "".join(fehler)[-800:])
 
 
 def render_loop(look_ordner, werte, loop_frames, ziel, fortschritt, abbruch, meldung=lambda t: None, start=0):
     """Rendert loop_frames Bilder ab start auf mehreren Kernen in Teilstücken und fügt sie zusammen."""
     ARBEIT.mkdir(exist_ok=True)
-    meldung("Look wird vorbereitet …")
+    meldung(T("Look wird vorbereitet …"))
     _laufen_lassen(["prepare", look_ordner], werte, abbruch=abbruch)
 
     n = min(kerne(), loop_frames)
@@ -137,7 +139,7 @@ def render_loop(look_ordner, werte, loop_frames, ziel, fortschritt, abbruch, mel
         raise
     for i, p in enumerate(prozesse):
         if p.returncode != 0:
-            raise RuntimeError(f"Teilstück {i + 1} ist abgebrochen:\n\n" + "".join(fehler[i])[-1500:])
+            raise RuntimeError(T("Teilstück {nr} ist abgebrochen:", nr=i + 1) + "\n\n" + "".join(fehler[i])[-1500:])
 
     liste = ARBEIT / "teile.txt"
     liste.write_text("".join(f"file '{p.name}'\n" for _, _, p in teile), encoding="utf-8")

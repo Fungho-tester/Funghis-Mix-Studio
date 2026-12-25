@@ -1,0 +1,21 @@
+Look „Säurebad“ für Funghis Mix-Studio
+======================================
+Schillernde Flüssigkeit wie ein Ölfilm: doppelt verwirbelte Schlieren mit Interferenzstreifen
+und nassem Glanz, aufsteigende Seifenblasen, Aufwallen im Takt.
+
+Dateien
+  look.py       Schnittstelle (NAME, BEAT_SYNC, LOOP, REGLER, setup, render, preview_frames)
+  anim.py       gemeinsame Basis: Compositing, Takt, Text, Glow, Körnung
+  fonts/        Shrikhand + Nunito (SIL Open Font License, Lizenztexte liegen bei)
+
+Umgebungsvariablen
+  TITLE, SUB             Texte oben (lange Titel werden eingepasst)
+  ARTIST                 unten links (Standard „dj funghi“, leer = nichts)
+  DATE                   unten rechts (leer = nichts)
+  BPM, BARS, OFFSET      OFFSET in Frames; verschoben wird beim Aufruf mit render(f + OFFSET)
+  PALETTE                Ölfilm | Acid | Bonbon | Galaxie
+  SEED (= Schlieren-Muster), GLOW, WIRBEL, GLANZ, BLASEN, PULS
+
+Nahtlos: alles läuft in ganzen Zyklen bzw. ganzen Schlägen pro Loop, render(LOOP) == render(0),
+jedes Bild ist unabhängig berechenbar. Braucht keinen Cache.
+Hinweis: sehr bunte, schnell flirrende Muster. Der Beat-Puls ist bewusst ohne harte Blitze gehalten.

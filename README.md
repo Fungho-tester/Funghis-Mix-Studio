@@ -27,7 +27,11 @@ Funghis Mix-Studio nimmt Ihren Mix (WAV oder MP3, gern ein bis zwei Stunden), mi
 
 - **Keine vorgefertigten Clips.** Die Hintergründe (Wellenformen, Lichteffekte, Partikel, Farbverläufe) werden live in Python/numpy aus dem Nichts gerechnet.
 - **Audio-Reaktivität.** Das Bild bewegt sich zum Takt. Weil ein statisches Bild zu einem Bassdrop ein Verbrechen gegen die Menschlichkeit ist.
-- **Über 20 Looks.** Von Vinyl über Neonregen bis Pilz-Disco. Jeder mit eigenen Reglern für Farben, Muster und Leuchten.
+- **31 Looks.** Von Vinyl über Neonregen bis Pilz-Disco. Jeder mit eigenen Reglern für Farben, Muster und Leuchten.
+- **Tracknamen im Bild.** Tracklist eintragen, und das Video blendet bei jedem Trackwechsel den Namen ein. Die YouTube-Beschreibung mit Kapiteln schreibt das Programm gleich mit.
+- **Mehrere Looks in einem Video.** Alle paar Minuten wechselt die Optik mit weicher Überblendung. Dazu auf Wunsch Intro, Abspann und ein Bild, das bei Drops aufleuchtet.
+- **Hochkant-Clip.** 15 bis 60 Sekunden im Format 9:16 für TikTok, Reels und Shorts. Die lauteste Stelle im Mix sucht sich das Programm selbst.
+- **Deutsch und Englisch.** Umschalten oben rechts im Fenster.
 - **Einfach.** Mix rein, Look aussuchen, „Video bauen“ drücken. Tee kochen. Fertig.
 
 ## 🎨 Die Looks
@@ -43,23 +47,28 @@ Alle Bilder stammen direkt aus dem Programm, so wie die Looks ab Werk eingestell
 <tr>
 <td align="center" width="33%"><img src="bilder/looks/neonregen.webp" alt="Look „Neonregen“"><br>Neonregen</td>
 <td align="center" width="33%"><img src="bilder/looks/hochspannung.webp" alt="Look „Hochspannung“"><br>Hochspannung</td>
-<td align="center" width="33%"><img src="bilder/looks/vinyl.webp" alt="Look „Vinyl“"><br>Vinyl</td>
+<td align="center" width="33%"><img src="bilder/looks/farbtunnel.webp" alt="Look „Farbtunnel“"><br>Farbtunnel</td>
 </tr>
 <tr>
+<td align="center" width="33%"><img src="bilder/looks/vinyl.webp" alt="Look „Vinyl“"><br>Vinyl</td>
 <td align="center" width="33%"><img src="bilder/looks/konfetti-party.webp" alt="Look „Konfetti-Party“"><br>Konfetti-Party</td>
 <td align="center" width="33%"><img src="bilder/looks/myzel-leuchten.webp" alt="Look „Myzel-Leuchten“"><br>Myzel-Leuchten</td>
-<td align="center" width="33%"><img src="bilder/looks/kassette.webp" alt="Look „Kassette“"><br>Kassette</td>
 </tr>
 </table>
 
 <details>
-<summary><b>Die übrigen 17 Looks ansehen</b></summary>
+<summary><b>Die übrigen 22 Looks ansehen</b></summary>
 <br>
 
 <table>
 <tr>
 <td align="center" width="33%"><img src="bilder/looks/aetherwellen.webp" alt="Look „Ätherwellen“"><br>Ätherwellen</td>
+<td align="center" width="33%"><img src="bilder/looks/fraktalrausch.webp" alt="Look „Fraktalrausch“"><br>Fraktalrausch</td>
 <td align="center" width="33%"><img src="bilder/looks/goldene-zwanziger.webp" alt="Look „Goldene Zwanziger“"><br>Goldene Zwanziger</td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="bilder/looks/interferenz.webp" alt="Look „Interferenz“"><br>Interferenz</td>
+<td align="center" width="33%"><img src="bilder/looks/kassette.webp" alt="Look „Kassette“"><br>Kassette</td>
 <td align="center" width="33%"><img src="bilder/looks/lavalampe.webp" alt="Look „Lavalampe“"><br>Lavalampe</td>
 </tr>
 <tr>
@@ -73,17 +82,21 @@ Alle Bilder stammen direkt aus dem Programm, so wie die Looks ab Werk eingestell
 <td align="center" width="33%"><img src="bilder/looks/pilz-disco.webp" alt="Look „Pilz-Disco“"><br>Pilz-Disco</td>
 </tr>
 <tr>
+<td align="center" width="33%"><img src="bilder/looks/pilz-trip.webp" alt="Look „Pilz-Trip“"><br>Pilz-Trip</td>
 <td align="center" width="33%"><img src="bilder/looks/pilzplanet.webp" alt="Look „Pilzplanet“"><br>Pilzplanet</td>
 <td align="center" width="33%"><img src="bilder/looks/polarnacht.webp" alt="Look „Polarnacht“"><br>Polarnacht</td>
-<td align="center" width="33%"><img src="bilder/looks/rillenglanz.webp" alt="Look „Rillenglanz“"><br>Rillenglanz</td>
 </tr>
 <tr>
+<td align="center" width="33%"><img src="bilder/looks/rillenglanz.webp" alt="Look „Rillenglanz“"><br>Rillenglanz</td>
+<td align="center" width="33%"><img src="bilder/looks/saeurebad.webp" alt="Look „Säurebad“"><br>Säurebad</td>
 <td align="center" width="33%"><img src="bilder/looks/sakura-nacht.webp" alt="Look „Sakura-Nacht“"><br>Sakura-Nacht</td>
+</tr>
+<tr>
 <td align="center" width="33%"><img src="bilder/looks/silvesternacht.webp" alt="Look „Silvesternacht“"><br>Silvesternacht</td>
 <td align="center" width="33%"><img src="bilder/looks/sternbilder.webp" alt="Look „Sternbilder“"><br>Sternbilder</td>
+<td align="center" width="33%"><img src="bilder/looks/tiefsee.webp" alt="Look „Tiefsee“"><br>Tiefsee</td>
 </tr>
 <tr>
-<td align="center" width="33%"><img src="bilder/looks/tiefsee.webp" alt="Look „Tiefsee“"><br>Tiefsee</td>
 <td align="center" width="33%"><img src="bilder/looks/tropennacht.webp" alt="Look „Tropennacht“"><br>Tropennacht</td>
 </tr>
 </table>
@@ -129,7 +142,7 @@ Test: In einer neuen Eingabeaufforderung `ffmpeg -version` eingeben. Wenn eine V
 4. Mix ins Fenster ziehen, Look aussuchen, an den Reglern drehen.
 5. „Video bauen“ klicken. Tee kochen. Das fertige Video liegt danach im Ordner `fertig`.
 
-Wer unter die Haube schauen will: [TECHNIK.md](TECHNIK.md) erklärt den Aufbau, [ANLEITUNG_Neuer_Look.md](ANLEITUNG_Neuer_Look.md) zeigt, wie man mit Claude eigene Looks baut.
+Wer unter die Haube schauen will: [TECHNIK.md](TECHNIK.md) erklärt den Aufbau, [ANLEITUNG_Neuer_Look.md](ANLEITUNG_Neuer_Look.md) zeigt, wie man mit Claude eigene Looks baut. Both are also available in English: [TECHNICAL.md](TECHNICAL.md) and [GUIDE_New_Look.md](GUIDE_New_Look.md).
 
 ## Wie ist das entstanden? (Die Origin Story)
 

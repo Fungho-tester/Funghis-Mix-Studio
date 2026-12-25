@@ -67,6 +67,7 @@ jobs:
             --add-data "schriften;schriften" `
             --add-data "bilder;bilder" `
             --add-data "ANLEITUNG_Neuer_Look.md;." `
+            --add-data "GUIDE_New_Look.md;." `
             $env:ENTRY_SCRIPT
 
       - name: ffmpeg dazulegen
