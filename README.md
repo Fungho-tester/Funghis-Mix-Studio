@@ -2,7 +2,7 @@
 
 **Deutsch** | [English](README.en.md)
 
-**Ein kostenloses Werkzeug, das aus Ihrem DJ-Mix ein ansehnliches Video für YouTube, Instagram und TikTok macht.**
+**Ein kostenloses Werkzeug, das aus deinem DJ-Mix ein ansehnliches Video für YouTube, Instagram und TikTok macht.**
 Mix rein, Look aussuchen, „Video bauen“ drücken. Tee kochen. Fertig.
 
 ![Das Programmfenster von Funghis Mix-Studio: links Mix und Vorschau, rechts Look, Texte und Regler](bilder/screenshot.png)
@@ -11,21 +11,21 @@ Mix rein, Look aussuchen, „Video bauen“ drücken. Tee kochen. Fertig.
 
 ## Willkommen
 
-Wenn Sie hier gelandet sind, haben Sie wahrscheinlich einen 60-minütigen Mix aufgenommen, der klingt wie pures Gold. Und jetzt sitzen Sie seit drei Tagen vor After Effects oder DaVinci, weil Sie ihn auf YouTube hochladen wollen und ein statisches JPEG sich einfach nicht „richtig“ anfühlt.
+Wenn du hier gelandet bist, hast du wahrscheinlich einen 60-minütigen Mix aufgenommen, der klingt wie pures Gold. Und jetzt sitzt du seit drei Tagen vor After Effects oder DaVinci, weil du ihn auf YouTube hochladen willst und ein statisches JPEG sich einfach nicht „richtig“ anfühlt.
 
-Oder Sie haben sich verlaufen. Das passiert. In der Techno-Abteilung eines großen Elektronikmarkts passiert das auch ständig.
+Oder du hast dich verlaufen. Das passiert. In der Techno-Abteilung eines großen Elektronikmarkts passiert das auch ständig.
 
 ## Worum geht es hier?
 
-Ich bin Autor (Self-Publisher, ja, mit KI, nein, nicht ungeprüft) und arbeite eigentlich in einem stinklangweiligen 9-to-5-Job. Nebenbei lege ich auch selbst auf, nach über zehn Jahren Pause und mit der festen Überzeugung, eigentlich keinen Bock mehr zu haben. Und ich kenne DJs. Ich weiß also, dass sich jeder von Ihnen schon mal einen zurechtgezuckelt hat, bis das Visualizer-Video für den nächsten Upload endlich fertig war.
+Ich bin Autor (Self-Publisher, ja, mit KI, nein, nicht ungeprüft) und arbeite eigentlich in einem stinklangweiligen 9-to-5-Job. Nebenbei lege ich auch selbst auf, nach über zehn Jahren Pause und mit der festen Überzeugung, eigentlich keinen Bock mehr zu haben. Und ich kenne DJs. Ich weiß also, dass sich jeder von euch schon mal einen zurechtgezuckelt hat, bis das Visualizer-Video für den nächsten Upload endlich fertig war.
 
 Weil ich weder Zeit noch Lust habe, mich in 400 Ebenen von After Effects einzuarbeiten, habe ich mir mit Hilfe von KI (Claude Code) ein Werkzeug gebaut.
 
-Das Ding funktioniert. Es ist kostenlos. Und Sie dürfen es haben.
+Das Ding funktioniert. Es ist kostenlos. Und du darfst es haben.
 
 ## Was macht es?
 
-Funghis Mix-Studio nimmt Ihren Mix (WAV oder MP3, gern ein bis zwei Stunden), misst das Tempo, wirft das Ganze in eine prozedurale Mühle und rendert daraus ein anständiges Video in 1080p.
+Funghis Mix-Studio nimmt deinen Mix (WAV oder MP3, gern ein bis zwei Stunden), misst das Tempo, wirft das Ganze in eine prozedurale Mühle und rendert daraus ein anständiges Video in 1080p.
 
 - **Keine vorgefertigten Clips.** Die Hintergründe (Wellenformen, Lichteffekte, Partikel, Farbverläufe) werden live in Python/numpy aus dem Nichts gerechnet.
 - **Audio-Reaktivität.** Das Bild bewegt sich zum Takt. Weil ein statisches Bild zu einem Bassdrop ein Verbrechen gegen die Menschlichkeit ist.
@@ -114,7 +114,7 @@ Alle Bilder stammen direkt aus dem Programm, so wie die Looks ab Werk eingestell
 3. Mix ins Fenster ziehen, Look aussuchen, an den Reglern drehen.
 4. „Video bauen“ klicken. Tee kochen. Das fertige Video liegt danach im Ordner `fertig`.
 
-Python und FFmpeg müssen Sie dafür **nicht** installieren, alles ist schon im ZIP. Ältere Versionen finden Sie auf der Seite [Releases](https://github.com/Fungho-tester/Funghis-Mix-Studio/releases).
+Python und FFmpeg musst du dafür **nicht** installieren, alles ist schon im ZIP. Ältere Versionen findest du auf der Seite [Releases](https://github.com/Fungho-tester/Funghis-Mix-Studio/releases).
 
 > Windows zeigt beim ersten Start vielleicht eine blaue Warnung („Der Computer wurde durch Windows geschützt“). Das liegt daran, dass das Programm nicht teuer signiert ist, nicht daran, dass es beißt. Über „Weitere Informationen → Trotzdem ausführen“ geht es weiter.
 
@@ -131,9 +131,9 @@ Test: In einer neuen Eingabeaufforderung `ffmpeg -version` eingeben. Wenn eine V
 
 ## 🛠️ Für Bastler: Start aus dem Quellcode
 
-> Getestet unter Windows 10/11 mit Python 3.12. Wenn Sie Mac oder Linux nutzen: Viel Glück, Pull Requests sind willkommen.
+> Getestet unter Windows 10/11 mit Python 3.12. Wenn du Mac oder Linux nutzt: Viel Glück, Pull Requests sind willkommen.
 
-**Was Sie vorher brauchen:**
+**Was du vorher brauchst:**
 - Python 3.12 von [python.org](https://www.python.org/downloads/). Beim Setup unbedingt „Add python.exe to PATH“ anhaken.
 - FFmpeg (siehe oben).
 
@@ -158,27 +158,27 @@ Das hier ist der Beweis, dass man im Jahr 2026 kein Informatik-Studium braucht, 
 
 **Ich biete keinen Tech-Support.**
 
-Ich bin Autor, kein Entwickler. Wenn das Tool bei Ihnen abstürzt, weil Sie Windows 7 nutzen oder eine exotische Python-Version haben, kann ich Ihnen nicht helfen. Ich weiß selbst nicht immer, was unter der Haube passiert. Ich habe nur so lange auf die KI eingeprügelt, bis es bei mir lief.
+Ich bin Autor, kein Entwickler. Wenn das Tool bei dir abstürzt, weil du Windows 7 nutzt oder eine exotische Python-Version hast, kann ich dir nicht helfen. Ich weiß selbst nicht immer, was unter der Haube passiert. Ich habe nur so lange auf die KI eingeprügelt, bis es bei mir lief.
 
 - Es funktioniert bei mir.
-- Es kann bei Ihnen kaputtgehen.
-- Pull Requests und Bugfixes sind herzlich willkommen. Wenn Sie den Code verbessern: nur zu.
+- Es kann bei dir kaputtgehen.
+- Pull Requests und Bugfixes sind herzlich willkommen. Wenn du den Code verbesserst: nur zu.
 
-Wenn Sie mir eine E-Mail schreiben, weil es nicht läuft, werde ich höflich antworten und Ihnen empfehlen, die Fehlermeldung zu lesen.
+Wenn du mir eine E-Mail schreibst, weil es nicht läuft, werde ich höflich antworten und dir empfehlen, die Fehlermeldung zu lesen.
 
 ## 🐞 Bekannte Macken
 
-- Der Render-Prozess kann auf älteren CPUs etwas dauern. Gehen Sie in der Zeit Tee kochen. Oder auflegen.
+- Der Render-Prozess kann auf älteren CPUs etwas dauern. Geh in der Zeit Tee kochen. Oder auflegen.
 - Es gibt keine automatischen Tests. Geprüft wird am fertigen Video. Wenn das Video gut aussieht und der Bass drückt, ist der Code gut. Basta.
-- Die KI neigt beim Generieren von Code manchmal zu Over-Engineering. Wenn Sie im Code etwas finden, das aussieht, als hätte es ein betrunkener Mathematiker geschrieben: Wahrscheinlich hat er das. Ändern Sie es.
+- Die KI neigt beim Generieren von Code manchmal zu Over-Engineering. Wenn du im Code etwas findest, das aussieht, als hätte es ein betrunkener Mathematiker geschrieben: Wahrscheinlich hat er das. Ändere es.
 
 ## 📜 Lizenz & eine kleine Bitte
 
-Dieses Projekt steht unter der [MIT-Lizenz](LICENSE). Das bedeutet: Sie dürfen den Code nehmen, verändern, in Ihr eigenes Projekt einbauen und damit sogar Geld verdienen. Die Lizenz verlangt nur, dass der Copyright-Hinweis und der Lizenztext erhalten bleiben.
+Dieses Projekt steht unter der [MIT-Lizenz](LICENSE). Das bedeutet: Du darfst den Code nehmen, verändern, in dein eigenes Projekt einbauen und damit sogar Geld verdienen. Die Lizenz verlangt nur, dass der Copyright-Hinweis und der Lizenztext erhalten bleiben.
 
 **Und jetzt die Bitte, ganz ohne Kleingedrucktes:** Oben in der Kopfzeile des Programms steht neben dem Logo ein Link zu [funghobooks.com](https://funghobooks.com). Ich würde mich sehr freuen, wenn der dort bleibt, auch in umgebauten Versionen. Pflicht ist das nicht, aber es wäre ein schöner Zug.
 
-Warum? Weil das hier ein kleines Tauschgeschäft ist. Ich schenke Ihnen ein Tool, das Ihnen Stunden an Bastelei spart. Im Gegenzug steht mein Name klein in der Ecke. Wenn Ihnen das Tool hilft, schauen Sie vielleicht mal auf meiner Seite vorbei. Ich schreibe ehrliche Ratgeber über das Auswandern, Lebenshilfe und Satire, die man bitte nicht nachmachen sollte.
+Warum? Weil das hier ein kleines Tauschgeschäft ist. Ich schenke dir ein Tool, das dir Stunden an Bastelei spart. Im Gegenzug steht mein Name klein in der Ecke. Wenn dir das Tool hilft, schaust du vielleicht mal auf meiner Seite vorbei. Ich schreibe ehrliche Ratgeber über das Auswandern, Lebenshilfe und Satire, die man bitte nicht nachmachen sollte.
 
 Es ist keine Schleichwerbung. Es ist ein Autogramm. Wie bei einem schönen Möbelstück, wo der Schreiner seinen Namen auf die Unterseite schreibt.
 
